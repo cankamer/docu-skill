@@ -1,0 +1,11 @@
+{
+  "name": "docu-skill-repo",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Source repo for the Docu AI skill",
+  "scripts": {
+    "sync": "cp src/docu/SKILL.md .claude/skills/docu/SKILL.md && cp src/docu/SKILL.md .cursor/skills/docu/SKILL.md && cp src/docu/SKILL.md cli/assets/SKILL.md && echo 'Synced SKILL.md to all platforms'",
+    "test-install": "node cli/src/index.js init --ai claude --offline",
+    "publish-cli": "cd cli && npm publish"
+  }
+}

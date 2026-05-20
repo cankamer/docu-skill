@@ -1,0 +1,27 @@
+{
+  "name": "docu",
+  "displayName": "Docu — Project Design Document",
+  "description": "AI skill that generates and maintains living DESIGN.md files for mobile and web apps. Auto-documents features, file structure, architecture, screens, APIs, and dependencies.",
+  "version": "1.0.0",
+  "author": "cankamer",
+  "license": "MIT",
+  "homepage": "https://github.com/cankamer/docu-skill",
+  "repository": "https://github.com/cankamer/docu-skill",
+  "keywords": [
+    "design-document",
+    "mobile-app",
+    "react-native",
+    "flutter",
+    "documentation",
+    "ai-skill",
+    "architecture"
+  ],
+  "platforms": [
+    "claude",
+    "cursor",
+    "windsurf",
+    "copilot",
+    "continue"
+  ],
+  "install": "npx docu-skill init --ai {{platform}}"
+}

@@ -1,0 +1,32 @@
+name: Sync SKILL.md
+
+on:
+  push:
+    paths:
+      - 'src/docu/SKILL.md'
+    branches:
+      - main
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Sync SKILL.md to all platform directories
+        run: |
+          cp src/docu/SKILL.md .claude/skills/docu/SKILL.md
+          cp src/docu/SKILL.md .cursor/skills/docu/SKILL.md
+          cp src/docu/SKILL.md .windsurf/skills/docu/SKILL.md 2>/dev/null || true
+          cp src/docu/SKILL.md cli/assets/SKILL.md
+
+      - name: Commit synced files
+        uses: stefanzweifel/git-auto-commit-action@v5
+        with:
+          commit_message: "chore: sync SKILL.md to all platforms [skip ci]"
+          file_pattern: |
+            .claude/skills/docu/SKILL.md
+            .cursor/skills/docu/SKILL.md
+            cli/assets/SKILL.md
